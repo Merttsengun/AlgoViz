@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Searching Visualizations - AlgoViz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar"><div class="container"><a href="index.html" class="back-link">← Home</a> <h2>Searching Module</h2></div></nav>
+
+    <main class="container">
+        <div class="controls">
+            <div class="input-group">
+                <input type="text" id="arrayInput" placeholder="Ex: 1,5,10,20" class="input-field" style="width: 200px;">
+                <button onclick="setSearchArray()" class="btn-control">Set Array</button>
+            </div>
+            <div class="input-group">
+                <input type="number" id="searchValue" placeholder="Target" class="input-field" style="width: 80px;">
+                <button onclick="startLinearSearch()" class="btn-control">Linear Search</button>
+                <button onclick="startBinarySearch()" class="btn-control">Binary Search</button>
+            </div>
+            <button onclick="generateRandomSearch()" class="btn-control new-array">Random Array</button>
+        </div>
+
+        <div id="searching-container" class="visualization-container" style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center; min-height: 200px; padding: 20px;"></div>
+
+        <div class="info-panel"><p id="status-text">Set an array and enter a target value.</p></div>
+    </main>
+    <script src="searching.js"></script>
+</body>
+</html>

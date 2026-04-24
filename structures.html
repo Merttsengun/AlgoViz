@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures - AlgoViz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="back-link">← Home</a>
+            <h2>Data Structures Visualizer</h2>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <div class="structure-selector" style="margin: 20px 0; display: flex; justify-content: center; gap: 10px;">
+            <button onclick="switchMode('list')" class="btn-mode active" id="btn-list">Linked List</button>
+            <button onclick="switchMode('stack')" class="btn-mode" id="btn-stack">Stack</button>
+            <button onclick="switchMode('queue')" class="btn-mode" id="btn-queue">Queue</button>
+            <button onclick="switchMode('tree')" class="btn-mode" id="btn-tree">AVL Tree</button>
+        </div>
+
+        <div class="controls">
+            <div id="list-type-group" class="input-group" style="visibility: visible;">
+                <label style="font-weight:bold; font-size: 14px;">List Type:</label>
+                <select id="listType" class="input-field" style="width: 110px;" onchange="drawList()">
+                    <option value="singly">Singly</option>
+                    <option value="doubly">Doubly</option>
+                    <option value="circular">Circular</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="inputValue" placeholder="Value" class="input-field" style="width: 80px;">
+                <button onclick="insertNode()" class="btn-control">Insert</button>
+                <button onclick="deleteNode()" class="btn-control" style="background-color: #e74c3c;">Delete</button>
+                <button onclick="searchNode()" class="btn-control">Search</button>
+            </div>
+            
+            <div class="separator"></div>
+            <button onclick="generateRandomStructure()" class="btn-control new-array">Random Data</button>
+            <button onclick="resetStructure()" class="btn-control new-array" style="background:#7f8c8d">Reset</button>
+        </div>
+
+        <div id="structure-container" class="visualization-container structure-mode" style="min-height: 350px;">
+            </div>
+
+        <div class="info-panel">
+            <p id="status-text">Select a mode and interact with the structure.</p>
+        </div>
+
+    </main>
+
+    <script src="structures.js"></script>
+</body>
+</html>

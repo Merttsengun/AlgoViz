@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Visualizations - AlgoViz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar"><div class="container"><a href="index.html" class="back-link">← Home</a> <h2>Sorting Module</h2></div></nav>
+
+    <main class="container">
+        <div class="controls">
+            <input type="text" id="customInput" placeholder="Ex: 10,50,25,80" class="input-field">
+            <button onclick="applyCustomArray()" class="btn-control">Apply Custom</button>
+            <button onclick="generateArray()" class="btn-control new-array">Randomize</button>
+            <button id="pause-btn" onclick="togglePause()" class="btn-control" style="background:#e67e22">Pause</button>
+            <div class="input-group"><label>Speed:</label><input type="range" id="speed" min="10" max="1000" value="500"></div>
+            
+            <div class="algo-buttons">
+                <button onclick="startBubbleSort()" class="btn-control">Bubble</button>
+                <button onclick="startSelectionSort()" class="btn-control">Selection</button>
+                <button onclick="startInsertionSort()" class="btn-control">Insertion</button>
+                <button onclick="startMergeSort()" class="btn-control">Merge</button>
+                <button onclick="startQuickSort()" class="btn-control">Quick</button>
+                <button onclick="startChallenge()" class="btn-control" style="background:#8e44ad">Challenge Mode</button>
+            </div>
+        </div>
+
+        <div id="array-container" class="visualization-container" style="min-height:350px;"></div>
+
+        <div class="info-panel">
+            <div style="display:flex; justify-content:center; gap:30px;">
+                <div>Steps: <span id="step-count">0</span></div>
+                <div>Comparisons: <span id="comp-count">0</span></div>
+            </div>
+            <p id="status-text">Select an algorithm to start.</p>
+            <div id="challenge-container" style="display:none; padding:15px; border:2px dashed #8e44ad; margin-top:10px;">
+                <p id="challenge-question" style="color:#8e44ad; font-weight:bold;"></p>
+                <div id="challenge-options"></div>
+            </div>
+        </div>
+    </main>
+    <script src="sorting.js"></script>
+</body>
+</html>
